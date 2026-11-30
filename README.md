@@ -2,6 +2,8 @@
 
 **代码版本 v0.3.0** · [版本记录](CHANGELOG.md)
 
+[GCMC 最小复现包](gcmc/README.md)提供 CH₄/C₂H₄ 力场、C–H 原子对参考、均相和外场 MC 模板、一键 Slurm 提交、质心后处理和 CH₄ 低波 ξ-SOG。
+
 一套命令训练八个配置。输入采用预处理好的三维 \(\xi\) 场和探针响应，训练选择过量自由能或总内禀自由能。第 7–11 页给出与代码对应的损失和二阶算法。[训练技术报告 PDF](docs/report.pdf) · [总方法 PDF](docs/methods_revised.pdf)
 
 ## 新增的过量自由能模型

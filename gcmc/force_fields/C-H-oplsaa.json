@@ -1,0 +1,24 @@
+{
+  "model": "OPLS-AA atomic C-H example, GROMACS v2025.4",
+  "units": {"length": "nm", "energy": "kJ/mol", "charge": "e", "mass": "u"},
+  "atom_types": {
+    "C": {"type": "opls_138", "bond_type": "CT", "mass": 12.011, "charge": -0.240, "sigma": 0.350, "epsilon": 0.276144},
+    "H": {"type": "opls_140", "bond_type": "HC", "mass": 1.008, "charge": 0.060, "sigma": 0.250, "epsilon": 0.125520}
+  },
+  "nonbonded_CH": {
+    "lj_combination_rule": "geometric sigma and epsilon",
+    "sigma": 0.2958039891549808,
+    "epsilon": 0.18617624682004952
+  },
+  "bonded_CT_HC": {
+    "form": "0.5 * k * (r - r0)^2",
+    "r0": 0.109,
+    "k_kJ_mol_nm2": 284512.0
+  },
+  "sources": [
+    "https://github.com/gromacs/gromacs/blob/v2025.4/share/top/oplsaa.ff/ffnonbonded.itp#L147-L150",
+    "https://github.com/gromacs/gromacs/blob/v2025.4/share/top/oplsaa.ff/ffbonded.itp#L191-L198",
+    "https://github.com/gromacs/gromacs/blob/v2025.4/share/top/oplsaa.ff/forcefield.itp#L16-L20"
+  ],
+  "scope": "Separate atom-pair reference. The CH4 and C2H4 GCMC inputs here use united-atom TraPPE-style sites and must keep their own topology and mixing rule."
+}

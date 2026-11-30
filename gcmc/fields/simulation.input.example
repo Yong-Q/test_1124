@@ -1,0 +1,22 @@
+SimulationType MonteCarlo
+NumberOfCycles {production_cycles}
+NumberOfInitializationCycles {warmup_cycles}
+MinimumInnerCycles 20
+PrintEvery 100000
+RandomSeed {seed}
+RestartFile no
+Forcefield Local
+CutOffVDW 12
+ChargeMethod Ewald
+EwaldPrecision 1e-6
+Box 0
+BoxLengths {length:.12g} {length:.12g} {length:.12g}
+ExternalTemperature {temperature:.12g}
+ExternalPressure {pressure:.12g}
+Component 0 MoleculeName CH4
+ MoleculeDefinition Local
+ TranslationProbability 0.35
+ RotationProbability 0.20
+ SwapProbability 0.45
+ FugacityCoefficient 1.0
+ CreateNumberOfMolecules 0

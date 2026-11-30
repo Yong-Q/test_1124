@@ -1,0 +1,22 @@
+SimulationType MonteCarlo
+NumberOfCycles 201
+NumberOfInitializationCycles 101
+PrintEvery 100000
+RandomSeed 20261014
+RestartFile no
+Forcefield Local
+CutOffVDW 12
+ChargeMethod None
+Box 0
+BoxLengths 37.2 37.2 37.2
+CutOffChargeCharge 12
+ExternalTemperature 285.846
+ExternalPressure 1404134.320459312
+Component 0 MoleculeName CH4
+ MoleculeDefinition Local
+ FugacityCoefficient 1.0
+ TranslationProbability 0.4
+ RandomTranslationProbability 0.1
+ RotationProbability 0.3
+ SwapProbability 0.2
+ CreateNumberOfMolecules 0

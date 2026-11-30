@@ -1,0 +1,131 @@
+--- a/src/monte_carlo.c
++++ b/src/monte_carlo.c
+@@ -63,6 +63,54 @@
+ #include "equations_of_state.h"
+ #include "ewald.h"
+ 
++
++/* Bulk GCMC: accepted-state physical molecular COM trajectory. Each frame is
++ * eight float64 header values (attempts,N,Lx,Ly,Lz,T,0,0), then N xyz triples.
++ * The two zero slots preserve the original bulk sampler binary contract. */
++static unsigned long long bulk_segment_warmup=0ULL,bulk_segment_warmup_target=0ULL;
++static unsigned long long bulk_segment_trials=0ULL,bulk_segment_target=0ULL;
++static unsigned long long bulk_segment_stride=0ULL,bulk_segment_last=0ULL;
++static FILE *bulk_segment_frames=NULL;
++static void bulk_segment_snapshot(int force)
++{
++  int i,j,n;double h[8],xyz[3],mass,x,y,z,dx,dy,dz,m;
++  POINT p0,p;
++  if(!force && bulk_segment_trials-bulk_segment_last<bulk_segment_stride) return;
++  if(force && bulk_segment_frames && bulk_segment_last==bulk_segment_trials) return;
++  if(NumberOfSystems!=1 || CurrentSystem!=0) {
++    fprintf(stderr,"Bulk segment requires one selected system\n");exit(3);
++  }
++  if(!bulk_segment_frames) {
++    bulk_segment_frames=fopen("com-frames.f64","wb");
++    if(!bulk_segment_frames) {perror("com-frames.f64");exit(3);}
++  }
++  n=NumberOfAdsorbateMolecules[CurrentSystem];
++  h[0]=(double)bulk_segment_trials;h[1]=(double)n;
++  h[2]=Box[CurrentSystem].ax;h[3]=Box[CurrentSystem].by;h[4]=Box[CurrentSystem].cz;
++  h[5]=1.0/(Beta[CurrentSystem]*K_B);h[6]=h[7]=0.0;
++  if(fwrite(h,sizeof(double),8,bulk_segment_frames)!=8) exit(3);
++  for(i=0;i<n;i++) {
++    p0=Adsorbates[CurrentSystem][i].Atoms[0].Position;
++    mass=x=y=z=0.;
++    for(j=0;j<Adsorbates[CurrentSystem][i].NumberOfAtoms;j++) {
++      p=Adsorbates[CurrentSystem][i].Atoms[j].Position;
++      m=PseudoAtoms[Adsorbates[CurrentSystem][i].Atoms[j].Type].Mass;
++      dx=p.x-p0.x;dy=p.y-p0.y;dz=p.z-p0.z;
++      dx-=Box[CurrentSystem].ax*nearbyint(dx/Box[CurrentSystem].ax);
++      dy-=Box[CurrentSystem].by*nearbyint(dy/Box[CurrentSystem].by);
++      dz-=Box[CurrentSystem].cz*nearbyint(dz/Box[CurrentSystem].cz);
++      x+=m*dx;y+=m*dy;z+=m*dz;mass+=m;
++    }
++    if(mass<=0) {fprintf(stderr,"Nonpositive molecular mass\n");exit(3);}
++    xyz[0]=p0.x+x/mass;xyz[1]=p0.y+y/mass;xyz[2]=p0.z+z/mass;
++    xyz[0]-=Box[CurrentSystem].ax*floor(xyz[0]/Box[CurrentSystem].ax);
++    xyz[1]-=Box[CurrentSystem].by*floor(xyz[1]/Box[CurrentSystem].by);
++    xyz[2]-=Box[CurrentSystem].cz*floor(xyz[2]/Box[CurrentSystem].cz);
++    if(fwrite(xyz,sizeof(double),3,bulk_segment_frames)!=3) exit(3);
++  }
++  fflush(bulk_segment_frames);bulk_segment_last=bulk_segment_trials;
++}
++
+ void DebugEnergyStatus(void);
+ 
+ /*********************************************************************************************************
+@@ -178,6 +226,12 @@
+ 	//-------------------------------------------------------------------	
+ 	
+     // initialization to reach equilibration of positions (no averages are computed yet)
++    
++    {
++      char *s=getenv("CDFT_BULK_WARMUP_TRIALS");
++      if(!s || !*s) {fprintf(stderr,"CDFT_BULK_WARMUP_TRIALS required\n");exit(3);}
++      bulk_segment_warmup_target=strtoull(s,NULL,10);
++    }
+     SimulationStage=POSITION_INITIALIZATION;
+     for(CurrentCycle=0;CurrentCycle<NumberOfInitializationCycles;CurrentCycle++)
+     {
+@@ -219,6 +273,11 @@
+ 
+         for(j=0;j<NumberOfSteps;j++)
+         {
++          if(bulk_segment_warmup>=bulk_segment_warmup_target) {
++            NumberOfInitializationCycles=CurrentCycle+1;break;
++          }
++          bulk_segment_warmup++;
++
+           // set the selected system
+           CurrentSystem=SelectedSystem;
+ 
+@@ -340,6 +399,7 @@
+     }
+ 
+     // initialize the energies and compute the total energies for all systems
++    fprintf(stderr,"CDFT_BULK_WARMUP_ATTEMPTED=%llu\n",bulk_segment_warmup);
+     InitializesEnergiesAllSystems();
+     InitializesEnergyAveragesAllSystems();
+     InitializeSmallMCStatisticsAllSystems();
+@@ -586,6 +646,18 @@
+ 
+     ClearLambdaHistogram();
+ 
++    
++    {
++      char *s=getenv("CDFT_BULK_TARGET_TRIALS");
++      if(!s || !*s) {fprintf(stderr,"CDFT_BULK_TARGET_TRIALS required\n");exit(3);}
++      bulk_segment_target=strtoull(s,NULL,10);
++      s=getenv("CDFT_BULK_SAMPLE_EVERY");
++      if(!s || !*s) {fprintf(stderr,"CDFT_BULK_SAMPLE_EVERY required\n");exit(3);}
++      bulk_segment_stride=strtoull(s,NULL,10);
++      if(!bulk_segment_target || !bulk_segment_stride) {
++        fprintf(stderr,"Invalid bulk target or stride\n");exit(3);
++      }
++    }
+     SimulationStage=PRODUCTION;
+     for(CurrentCycle=0;CurrentCycle<NumberOfCycles;CurrentCycle++)
+     {
+@@ -657,6 +729,21 @@
+         // loop over the MC 'steps' per MC 'cycle' (21 for alchemical)
+         for(j=0;j<NumberOfSteps;j++)
+         {
++          if(bulk_segment_trials>=bulk_segment_target) {
++            CurrentSystem=SelectedSystem;
++            bulk_segment_snapshot(1);
++            if(bulk_segment_frames) {fclose(bulk_segment_frames);bulk_segment_frames=NULL;}
++            fprintf(stderr,"CDFT_BULK_PRODUCTION_ATTEMPTED=%llu\n",bulk_segment_trials);
++            NumberOfCycles=CurrentCycle+1;break;
++          }
++          if(bulk_segment_trials &&
++             bulk_segment_trials%bulk_segment_stride==0 &&
++             bulk_segment_last!=bulk_segment_trials) {
++            CurrentSystem=SelectedSystem;
++            bulk_segment_snapshot(0);
++          }
++          bulk_segment_trials++;
++
+ 
+           // set the selected system
+           CurrentSystem=SelectedSystem;

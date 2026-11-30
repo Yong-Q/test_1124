@@ -1,0 +1,728 @@
+{
+  "source_si_sha256": "3f7228b4f0eba1c77f7659b14ec888f77c490f164ec1e38e98390a36b7a56bb0",
+  "source_si_url": "https://pure.uva.nl/ws/files/262686588/sm.pdf",
+  "source_section": "3. Construction of External Potentials",
+  "temperature_rule": "T = 1.5 Tc",
+  "gaussian_zero_count_rule": "SI 0..10 conditioned on N>0 for external-field states",
+  "reference_source": "gcmc-prl-classic8-20261014/field_segments",
+  "picard_source": "mc_com_c2_20261127/ch4_sog_symmetric/picard_162318",
+  "comparison_source": "ch4_functional_suite_20261129/gcmc_evaluation_162366",
+  "native_grid": 75,
+  "states": [
+    {
+      "state_id": "F_CH4_009",
+      "species": "CH4",
+      "field_index": 9,
+      "field_kind": "well",
+      "field": {
+        "kind": "well",
+        "well": {
+          "s": 42.21857046810021,
+          "w": 0.4488699116259104,
+          "p": 7.974957019848968
+        },
+        "gaussians": []
+      },
+      "field_config_sha256": "19651b1aa4c33755311293365b5e9f9f563a363bc71da4c2d2b8be456008f8c5",
+      "beta_mu_star": -3.4367153293146844,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 2466266.9264275366,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400409,
+      "field_config_text": "well 1 42.218570468100211 0.44886991162591039 7.9749570198489677\ngauss 0\n",
+      "frames": 2000,
+      "first_trial": 100027,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 6.411937647499144e-11,
+      "number_ess": 1416.7284816238803,
+      "frames_sha256": "33c3123145527d85fd0eb6e7a054efab478e8a19bf8c19ad7bb39dbeb789d0a7",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 26.8205,
+      "variance_n": 29.375279750000118,
+      "bulk_initial_reduced": 0.03545715940147762,
+      "reference_summary_sha256": "07706c5723adfad7da4ad6ef750f3a0ed33dbf6334bccfbc90d0890e413c1741",
+      "quality_summary_sha256": "31d13c563fe93a86a4dcccc50974299d7d3b9731ad52e7d9b36febbf0a8f6b61"
+    },
+    {
+      "state_id": "F_CH4_000",
+      "species": "CH4",
+      "field_index": 0,
+      "field_kind": "well",
+      "field": {
+        "kind": "well",
+        "well": {
+          "s": 54.550149373059,
+          "w": 0.48742193012501805,
+          "p": 7.377298534264508
+        },
+        "gaussians": []
+      },
+      "field_config_sha256": "bb687f3b0c24213e50ac6686dc17cedd6d749279402aabf0664722dbc413ac9e",
+      "beta_mu_star": -2.1928760131821123,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 8555248.529303666,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400400,
+      "field_config_text": "well 1 54.550149373059 0.48742193012501805 7.3772985342645079\ngauss 0\n",
+      "frames": 2000,
+      "first_trial": 100001,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 1.439843799744267e-10,
+      "number_ess": 2000.0,
+      "frames_sha256": "9a69b7c987c088999bbe9adfccf2ca7e0de06626fec57b9af85e17f2d4eb68dd",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 114.755,
+      "variance_n": 156.12897500000145,
+      "bulk_initial_reduced": 0.1612327460587984,
+      "reference_summary_sha256": "e8666e1ef3a3a802c51e84ed343392d54160de0cb18933284e574981d93fca41",
+      "quality_summary_sha256": "f5286dd8918dd92e91c2c43ca5866c5d1c0251c690c3ab442961ca6c5a12cd5a"
+    },
+    {
+      "state_id": "F_CH4_012",
+      "species": "CH4",
+      "field_index": 12,
+      "field_kind": "well",
+      "field": {
+        "kind": "well",
+        "well": {
+          "s": 59.07080767870019,
+          "w": 0.47148265402110795,
+          "p": 7.650812945164434
+        },
+        "gaussians": []
+      },
+      "field_config_sha256": "db948cbc3f7b045367af9227522168bec6c34ca263ee1f08b2a8a4e7fb6a882c",
+      "beta_mu_star": -1.0188689798836958,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 27675623.03746078,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400412,
+      "field_config_text": "well 1 59.070807678700191 0.47148265402110795 7.650812945164434\ngauss 0\n",
+      "frames": 2000,
+      "first_trial": 100193,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 4.5565684558823705e-10,
+      "number_ess": 2000.0,
+      "frames_sha256": "3e29e87cce3d63e9deb2b0561dabc753d4283fc85b2a462cc033d6d7b3067ec3",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 364.886,
+      "variance_n": 179.20300400000997,
+      "bulk_initial_reduced": 0.5036670921035507,
+      "reference_summary_sha256": "45263e77f83a9128314c91ab71ea30164861693cb369ac65ed59abd447e24a78",
+      "quality_summary_sha256": "773ce6d9bde28bd514c9cea19fc2e6147087199aa3690af73bae3ab5b246c94a"
+    },
+    {
+      "state_id": "F_CH4_014",
+      "species": "CH4",
+      "field_index": 14,
+      "field_kind": "well",
+      "field": {
+        "kind": "well",
+        "well": {
+          "s": 47.24936322227177,
+          "w": 0.5873509729086406,
+          "p": 6.8384408567011
+        },
+        "gaussians": []
+      },
+      "field_config_sha256": "a4538ae82a485a6ce783776630dd5a653363c468d8ac9f927234f7e1324c23b7",
+      "beta_mu_star": -0.2877735238473411,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 57492094.248669885,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400414,
+      "field_config_text": "well 1 47.249363222271768 0.58735097290864058 6.8384408567010997\ngauss 0\n",
+      "frames": 2000,
+      "first_trial": 100090,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 7.466951501555741e-10,
+      "number_ess": 1787.8800537199063,
+      "frames_sha256": "91e0e2a8b47dfe242c6a7066f7ea7f7035d2b46b82014803ab87aba65f526804",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 498.6975,
+      "variance_n": 121.18999375001295,
+      "bulk_initial_reduced": 0.6167119992321544,
+      "reference_summary_sha256": "fc7caa932edce836be6d3e2eb368c5a7d6c230d2a784c20766425c926ad853e8",
+      "quality_summary_sha256": "89b793fb8e3bcb25020264e47b1f418f633380a9424c2395760ada60dc868a80"
+    },
+    {
+      "state_id": "F_CH4_052",
+      "species": "CH4",
+      "field_index": 52,
+      "field_kind": "gaussian",
+      "field": {
+        "kind": "gaussian",
+        "well": null,
+        "gaussians": [
+          {
+            "h": 1.2951138007279033,
+            "mu_fraction": 0.3262719301814775,
+            "sigma_fraction": 0.06506098141824966
+          },
+          {
+            "h": 0.8147757988011424,
+            "mu_fraction": 0.14451611831391842,
+            "sigma_fraction": 0.10105152026595478
+          },
+          {
+            "h": 0.8509778912085795,
+            "mu_fraction": 0.9351719387565622,
+            "sigma_fraction": 0.08864593302543558
+          },
+          {
+            "h": 0.5584010713527496,
+            "mu_fraction": 0.5331695572055777,
+            "sigma_fraction": 0.10531220897248728
+          },
+          {
+            "h": 0.0006389601918941874,
+            "mu_fraction": 0.40214143374080513,
+            "sigma_fraction": 0.018514199565032634
+          },
+          {
+            "h": 0.2032644031804009,
+            "mu_fraction": 0.4380921779081224,
+            "sigma_fraction": 0.08327302493840115
+          },
+          {
+            "h": 0.27614222275572364,
+            "mu_fraction": 0.26435476541645275,
+            "sigma_fraction": 0.018858875739008275
+          },
+          {
+            "h": 2.8427072545953544,
+            "mu_fraction": 0.6978339342768957,
+            "sigma_fraction": 0.05206657792936845
+          }
+        ]
+      },
+      "field_config_sha256": "99ca7cc98d071377909858f3a600e190b0ab06514370763b936d99a86cb0a1be",
+      "beta_mu_star": -3.5167591753540375,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 2276551.4943832345,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400452,
+      "field_config_text": "well 0 0 0.5 2\ngauss 8\n1.2951138007279033 12.137315802750964 2.4202685087588875\n0.81477579880114237 5.3759996012777655 3.7591165538935178\n0.85097789120857947 34.788396121744121 3.2976287085462039\n0.55840107135274963 19.83390752804749 3.9176141737765269\n0.00063896019189418744 14.959661335157952 0.68872822381921406\n0.2032644031804009 16.297029018182155 3.0977565277085231\n0.27614222275572364 9.8339972734920433 0.70155017749110793\n2.8427072545953544 25.959422355100521 1.9368766989725066\n",
+      "frames": 2000,
+      "first_trial": 100001,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 5.920810508541763e-10,
+      "number_ess": 1943.092028927069,
+      "frames_sha256": "669f89e780c6054735f7106ec17f18c3dc88d97f016292a0108704a15bee6da1",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 11.5335,
+      "variance_n": 12.011877749999996,
+      "bulk_initial_reduced": 0.0326005981364617,
+      "reference_summary_sha256": "b8bae1b612f748c32106dcbb2b089e8771bcd9878084b00dffc414f0d6c482e7",
+      "quality_summary_sha256": "298ab5464c31b4e477dfd3a662c1e8e4c5ce754830b99e7b31d023caae69bf7e"
+    },
+    {
+      "state_id": "F_CH4_057",
+      "species": "CH4",
+      "field_index": 57,
+      "field_kind": "gaussian",
+      "field": {
+        "kind": "gaussian",
+        "well": null,
+        "gaussians": [
+          {
+            "h": 1.982958741128188,
+            "mu_fraction": 0.16184977825265257,
+            "sigma_fraction": 0.06846720366420736
+          },
+          {
+            "h": 0.5777672237133686,
+            "mu_fraction": 0.21285751007759912,
+            "sigma_fraction": 0.10927906623906714
+          },
+          {
+            "h": 1.6312453031418672,
+            "mu_fraction": 0.8611105303600235,
+            "sigma_fraction": 0.100054736957724
+          },
+          {
+            "h": 0.7227851158714499,
+            "mu_fraction": 0.7951883787666478,
+            "sigma_fraction": 0.08521939899473158
+          },
+          {
+            "h": 0.7739852153031175,
+            "mu_fraction": 0.7458717766569993,
+            "sigma_fraction": 0.1084743543648899
+          },
+          {
+            "h": 3.180494632508231,
+            "mu_fraction": 0.5499834628713791,
+            "sigma_fraction": 0.018688984818578017
+          }
+        ]
+      },
+      "field_config_sha256": "7a3266761b59c13409c83c856197024f3b2f20ba9c007b67c3e14bb1d6874fcd",
+      "beta_mu_star": -2.591875164850272,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 5740497.080774892,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400457,
+      "field_config_text": "well 0 0 0.5 2\ngauss 6\n1.9829587411281879 6.0208117509986758 2.5469799763085139\n0.57776722371336864 7.9182993748866881 4.0651812640932974\n1.6312453031418672 32.033311729392878 3.7220362148273334\n0.72278511587144989 29.5810076901193 3.1701616426040147\n0.77398521530311748 27.746430091640377 4.0352459823739046\n3.1804946325082311 20.459384818815305 0.69523023525110228\n",
+      "frames": 2000,
+      "first_trial": 100017,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 1.0804797057062387e-09,
+      "number_ess": 2000.0,
+      "frames_sha256": "ab55ffd0c357f707c5d2f2c385c30b96ffbc0d15983f6f2c147673ef9fb043b7",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 29.889,
+      "variance_n": 33.57467900000006,
+      "bulk_initial_reduced": 0.09501668873729,
+      "reference_summary_sha256": "49c1e9fc4be5973c08d5746f939fdd10428f8c52c28895af0a5db5eed3dcc789",
+      "quality_summary_sha256": "5dbd0c38ac4a05f38c2be7719dc8be017f7af596dfe39bfe27735d3118024b5f"
+    },
+    {
+      "state_id": "F_CH4_029",
+      "species": "CH4",
+      "field_index": 29,
+      "field_kind": "gaussian",
+      "field": {
+        "kind": "gaussian",
+        "well": null,
+        "gaussians": [
+          {
+            "h": 0.010169567433490475,
+            "mu_fraction": 0.38309172657475077,
+            "sigma_fraction": 0.10441461183450776
+          },
+          {
+            "h": 2.701612888690386,
+            "mu_fraction": 0.8026838271406206,
+            "sigma_fraction": 0.05949373894305154
+          },
+          {
+            "h": 2.7777684105163734,
+            "mu_fraction": 0.05912261137425057,
+            "sigma_fraction": 0.07726400756746798
+          },
+          {
+            "h": 1.0662286504064655,
+            "mu_fraction": 0.3674957040188943,
+            "sigma_fraction": 0.03766366545544978
+          },
+          {
+            "h": 0.39334878317661415,
+            "mu_fraction": 0.4574328687272936,
+            "sigma_fraction": 0.01336977886364863
+          },
+          {
+            "h": 1.290367824574918,
+            "mu_fraction": 0.3074715306396242,
+            "sigma_fraction": 0.07755105909248576
+          },
+          {
+            "h": 1.74134865323538,
+            "mu_fraction": 0.33494459825469725,
+            "sigma_fraction": 0.036884566461161644
+          }
+        ]
+      },
+      "field_config_sha256": "fd71696b2592a09072f2c384327619d55c09659314ef3a44f200187bf566dd2e",
+      "beta_mu_star": -1.5070044664985591,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 16986459.1210364,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400429,
+      "field_config_text": "well 0 0 0.5 2\ngauss 7\n0.010169567433490475 14.251012228580729 3.8842235602436888\n2.7016128886903861 29.859838369631088 2.2131670886815171\n2.7777684105163734 2.1993611431221214 2.874221081509809\n1.0662286504064655 13.670840189502869 1.401088354942732\n0.39334878317661415 17.016502716655324 0.4973557737277291\n1.2903678245749179 11.43794093979402 2.8848993982404707\n1.7413486532353799 12.459939055074738 1.3721058723552133\n",
+      "frames": 2000,
+      "first_trial": 100091,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 2.6666384655982256e-09,
+      "number_ess": 1793.0350760958024,
+      "frames_sha256": "0ef24015254af8bc1be9b14de9133cf6223086f5499dc5e13a41642024318d8b",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 116.3945,
+      "variance_n": 123.29786975000206,
+      "bulk_initial_reduced": 0.37668421531067353,
+      "reference_summary_sha256": "f071ba2db940b670af1df371494e0e28b8080ccf84b269c2cc5cb5d057b74901",
+      "quality_summary_sha256": "cb1e170d94068ea5f6f39dceba0a9b09d6cff39f6af03b8c2689ca3647cf925d"
+    },
+    {
+      "state_id": "F_CH4_041",
+      "species": "CH4",
+      "field_index": 41,
+      "field_kind": "gaussian",
+      "field": {
+        "kind": "gaussian",
+        "well": null,
+        "gaussians": [
+          {
+            "h": 0.0006268169097058499,
+            "mu_fraction": 0.803462004729393,
+            "sigma_fraction": 0.09371822700473456
+          },
+          {
+            "h": 0.10529657413852721,
+            "mu_fraction": 0.4802065220393015,
+            "sigma_fraction": 0.06365177613265269
+          }
+        ]
+      },
+      "field_config_sha256": "ee91829119605a073a2ea18e19257c4a91ef6a41dfb0c285310d2cb17e221ec3",
+      "beta_mu_star": 0.027999302816438032,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 78839983.55415788,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400441,
+      "field_config_text": "well 0 0 0.5 2\ngauss 2\n0.00062681690970584991 29.888786575933423 3.4863180445761262\n0.10529657413852721 17.863682619862015 2.3678460721346801\n",
+      "frames": 2000,
+      "first_trial": 100220,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 3.310560714453459e-10,
+      "number_ess": 1908.3439847135737,
+      "frames_sha256": "73c4acb15b86bb6d3a553792e80edf00a0ec6d98a288fe61b6132a9416f92537",
+      "c1_status": "qualified",
+      "c2_status": "qualified_coarse_inverse_response",
+      "production_trials": 200000000,
+      "mean_n": 649.5375,
+      "variance_n": 101.39359374996275,
+      "bulk_initial_reduced": 0.6516633605255264,
+      "reference_summary_sha256": "48365ea88b72a56ee7bb7f0185e570617d562c0ca107e5454952250ab5433162",
+      "quality_summary_sha256": "ffc3b35cd4cf8fa600c627c22948c0a803e6e7b44d8156674beaf8182784e29f"
+    },
+    {
+      "state_id": "F_CH4_088",
+      "species": "CH4",
+      "field_index": 88,
+      "field_kind": "combo",
+      "field": {
+        "kind": "combo",
+        "well": {
+          "s": 54.11636196937408,
+          "w": 0.8060636469220297,
+          "p": 4.986926187398037
+        },
+        "gaussians": [
+          {
+            "h": 0.04855567214913904,
+            "mu_fraction": 0.13849443789148275,
+            "sigma_fraction": 0.04748021948797581
+          },
+          {
+            "h": 1.2525324499091917,
+            "mu_fraction": 0.41523814165981776,
+            "sigma_fraction": 0.04985833589330233
+          }
+        ]
+      },
+      "field_config_sha256": "93765a5b518d856f92d2f854932fa4243fc0c27abe089e0ea8bc1e0782413d1b",
+      "beta_mu_star": -3.396589789024368,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 2567239.4608178805,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400488,
+      "field_config_text": "well 1 54.116361969374083 0.8060636469220297 4.9869261873980371\ngauss 2\n0.048555672149139043 5.1519930895631587 1.7662641649527002\n1.2525324499091917 15.446858869745222 1.854730095230847\n",
+      "frames": 2000,
+      "first_trial": 100035,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 1.596163201611489e-10,
+      "number_ess": 2000.0,
+      "frames_sha256": "fe0de65595a0b9af274a8ecb1997ec6f54eece89a9f6cbbbccc5b1594a1bb61b",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 27.774,
+      "variance_n": 29.84892400000001,
+      "bulk_initial_reduced": 0.03704548514461688,
+      "reference_summary_sha256": "7a2e9578b15af8ebea5b351d36be772ff41846e64a925dc791e7eb1c8e4c3355",
+      "quality_summary_sha256": "4eda83b1054f84e2290f59f36919922579eeb682726098f887aaa0a68ded0a98"
+    },
+    {
+      "state_id": "F_CH4_081",
+      "species": "CH4",
+      "field_index": 81,
+      "field_kind": "combo",
+      "field": {
+        "kind": "combo",
+        "well": {
+          "s": 58.78809744736321,
+          "w": 0.40706708991146506,
+          "p": 4.353864479984751
+        },
+        "gaussians": [
+          {
+            "h": 1.7759951113546801,
+            "mu_fraction": 0.582397895782051,
+            "sigma_fraction": 0.052023345014569004
+          },
+          {
+            "h": 0.0760800688217152,
+            "mu_fraction": 0.5912537704644565,
+            "sigma_fraction": 0.10605361257109806
+          },
+          {
+            "h": 1.9847729303396362,
+            "mu_fraction": 0.46236139104398144,
+            "sigma_fraction": 0.05664220419327039
+          },
+          {
+            "h": 0.5048898673056074,
+            "mu_fraction": 0.04905055041722184,
+            "sigma_fraction": 0.04662403769631405
+          }
+        ]
+      },
+      "field_config_sha256": "3b1e1e7d1e1bac50fcc942bb21b7c90a015e79a59d2b581569752d12dd9f34a7",
+      "beta_mu_star": -1.9816677732623496,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 10567182.389569817,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400481,
+      "field_config_text": "well 1 58.788097447363207 0.40706708991146506 4.3538644799847512\ngauss 4\n1.7759951113546801 21.665201723092299 1.9352684345419671\n0.076080068821715197 21.994640261277784 3.9451943876448481\n1.9847729303396362 17.199843746836113 2.1070899959896585\n0.50488986730560736 1.8246804755206525 1.7344142023028828\n",
+      "frames": 2000,
+      "first_trial": 100056,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 1.0759322321973741e-09,
+      "number_ess": 1801.553666830198,
+      "frames_sha256": "b9736c2745be951c965288a571b93a3cbde6b2f7d359d0e4ce5605bc42a1e793",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 55.7555,
+      "variance_n": 62.290719750000335,
+      "bulk_initial_reduced": 0.217121446272458,
+      "reference_summary_sha256": "a58c228b1b7c5d64625cb3485413a354cd96827cd1ca34eb92a54a82d2a50cab",
+      "quality_summary_sha256": "9077d5099b5b5327dc8ad1e80b2b8ff9b4136af5495dd0c987bc3b5162abebd6"
+    },
+    {
+      "state_id": "F_CH4_083",
+      "species": "CH4",
+      "field_index": 83,
+      "field_kind": "combo",
+      "field": {
+        "kind": "combo",
+        "well": {
+          "s": 47.11752582278936,
+          "w": 0.5540397851743444,
+          "p": 6.0300263861989505
+        },
+        "gaussians": [
+          {
+            "h": 1.2324580955014863,
+            "mu_fraction": 0.5558576367770406,
+            "sigma_fraction": 0.09293438451988321
+          },
+          {
+            "h": 0.022999133004429535,
+            "mu_fraction": 0.7786432357248284,
+            "sigma_fraction": 0.06213019598796546
+          },
+          {
+            "h": 0.02163783554008546,
+            "mu_fraction": 0.4895317635676085,
+            "sigma_fraction": 0.09869227906523506
+          },
+          {
+            "h": 0.004112928319440153,
+            "mu_fraction": 0.8261422958310979,
+            "sigma_fraction": 0.06520435723487612
+          },
+          {
+            "h": 1.4601182312192142,
+            "mu_fraction": 0.9649494231449751,
+            "sigma_fraction": 0.07826073315384606
+          },
+          {
+            "h": 0.9070268473869898,
+            "mu_fraction": 0.31298397025400293,
+            "sigma_fraction": 0.027035897574156004
+          },
+          {
+            "h": 0.29108593885743256,
+            "mu_fraction": 0.5462634798335176,
+            "sigma_fraction": 0.09168912146280261
+          },
+          {
+            "h": 2.300647417984995,
+            "mu_fraction": 0.4031437688401762,
+            "sigma_fraction": 0.07540463116192592
+          }
+        ]
+      },
+      "field_config_sha256": "949d328c3700a4c8b8e86e259551722f74015a0593b0b7478445088a4f33718d",
+      "beta_mu_star": -0.801072842132927,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 34410031.276228435,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400483,
+      "field_config_text": "well 1 47.117525822789361 0.55403978517434438 6.0300263861989505\ngauss 8\n1.2324580955014863 20.677904088105912 3.4571591041396559\n0.022999133004429535 28.965528368963618 2.3112432907523153\n0.02163783554008546 18.210581604715038 3.6713527812267444\n0.0041129283194401532 30.732493404916845 2.4256020891373922\n1.4601182312192142 35.896118540993079 2.9112992733230736\n0.9070268473869898 11.643003693448909 1.0057353897586034\n0.29108593885743256 20.321001449806857 3.4108353184162574\n2.3006474179849952 14.996948200854556 2.8050522792236445\n",
+      "frames": 2000,
+      "first_trial": 100096,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 3.939931048080325e-09,
+      "number_ess": 1572.1008756294086,
+      "frames_sha256": "ef7271023b685cc2d2260eada7f32bd5032d71ce0d325e7788f926c6e0cfee68",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 189.1485,
+      "variance_n": 169.773447749998,
+      "bulk_initial_reduced": 0.5445734955390573,
+      "reference_summary_sha256": "423acead261721fb56f5437558a63f8d86be847000aa59d0df127f5d81c9c685",
+      "quality_summary_sha256": "d512720480e71a1f0660bb651d1378509f914731177eab2492178e59691bb465"
+    },
+    {
+      "state_id": "F_CH4_089",
+      "species": "CH4",
+      "field_index": 89,
+      "field_kind": "combo",
+      "field": {
+        "kind": "combo",
+        "well": {
+          "s": 41.34881818921404,
+          "w": 0.7636013953947809,
+          "p": 2.5096469027251
+        },
+        "gaussians": [
+          {
+            "h": 2.3741518776158705,
+            "mu_fraction": 0.35717783925182633,
+            "sigma_fraction": 0.06567505690740855
+          },
+          {
+            "h": 1.1544672861343774,
+            "mu_fraction": 0.41183659549307094,
+            "sigma_fraction": 0.09088428847095424
+          },
+          {
+            "h": 0.47022399672798476,
+            "mu_fraction": 0.32887547594665567,
+            "sigma_fraction": 0.02679313726498981
+          },
+          {
+            "h": 0.2990677987226023,
+            "mu_fraction": 0.4848114720783907,
+            "sigma_fraction": 0.08865282098611268
+          },
+          {
+            "h": 1.348770719887027,
+            "mu_fraction": 0.7173934217965147,
+            "sigma_fraction": 0.09064583698616259
+          },
+          {
+            "h": 0.4642574067229702,
+            "mu_fraction": 0.8317049445590391,
+            "sigma_fraction": 0.047322276928077646
+          },
+          {
+            "h": 0.07345890338474599,
+            "mu_fraction": 0.06566786534418079,
+            "sigma_fraction": 0.087656632854347
+          },
+          {
+            "h": 0.22585442275264261,
+            "mu_fraction": 0.06062827065726106,
+            "sigma_fraction": 0.07707903489544934
+          },
+          {
+            "h": 0.15394162346898724,
+            "mu_fraction": 0.942172525537594,
+            "sigma_fraction": 0.04675754024939019
+          }
+        ]
+      },
+      "field_config_sha256": "555810305754f1f6a036fa919a6de33b0b012fa76b2499d5322e844a5ea14c34",
+      "beta_mu_star": 0.17870593879926755,
+      "temperature_K": 285.846,
+      "sigma_ref_A": 3.72,
+      "box_A": 37.2,
+      "pressure_Pa": 91663742.60816216,
+      "model_source_sha256": "5281d172d5c98f8f75e04976a8c13cc3ea6125c56e240ba72e06043e52b1541e",
+      "warmup_trials": 100000000,
+      "sample_every_trials": 100000,
+      "grid_bins": 320,
+      "seed": 2026101400489,
+      "field_config_text": "well 1 41.348818189214043 0.76360139539478089 2.5096469027251\ngauss 9\n2.3741518776158705 13.28701562016794 2.4431121169555983\n1.1544672861343774 15.320321352342241 3.3808955311194979\n0.47022399672798476 12.234167705215592 0.99670470625762098\n0.29906779872260231 18.034986761316137 3.2978849406833923\n1.3487707198870269 26.687035290830348 3.3720251358852487\n0.46425740672297022 30.939423937596256 1.7603887017244886\n0.073458903384745991 2.4428445908035257 3.2608267421817083\n0.22585442275264261 2.2553716684501115 2.867340098110716\n0.15394162346898724 35.048817949998501 1.7393804972773153\n",
+      "frames": 2000,
+      "first_trial": 100302,
+      "last_trial": 200000000,
+      "max_energy_drift_internal": 1.0753865353763103e-08,
+      "number_ess": 2000.0,
+      "frames_sha256": "75a1a621b374a8af28dc2f584f2a8ea83b375306cc119c6fb469b58c78b03099",
+      "c1_status": "partially_qualified",
+      "c2_status": "unavailable",
+      "production_trials": 200000000,
+      "mean_n": 350.2075,
+      "variance_n": 176.83244375001232,
+      "bulk_initial_reduced": 0.6660347064794561,
+      "reference_summary_sha256": "815051d613ac7b303e38ad4d842f3005e6bca60456cde4e03caadfbbc08dfe04",
+      "quality_summary_sha256": "a6212bdf3ab9ce85169839caba14eb83169be06932f20382bae19aa335aba2b1"
+    }
+  ],
+  "reference_npz_sha256": "70886352d157e62a33ce8094e22493b3997d8b9350eb6c4dff324c341e2184e6"
+}
