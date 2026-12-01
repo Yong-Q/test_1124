@@ -46,6 +46,36 @@ def basis_values(vectors):
     return out
 
 
+def weighted_site_sum(positions, site_weights, box, *, centers=None):
+    """Evaluate the 8 × 16 weighted neighbor sum at site or spatial centers.
+
+    With no explicit centers, each input position is a center and excludes its
+    own indexed site. Explicit spatial centers retain zero displacement.
+    """
+    positions = np.asarray(positions, dtype=float)
+    if positions.ndim != 2 or positions.shape[1] != 3:
+        raise ValueError("positions must have shape (sites, 3)")
+    weights = np.broadcast_to(np.asarray(site_weights, dtype=float), (len(positions),))
+    lengths = np.broadcast_to(np.asarray(box, dtype=float), (3,))
+    site_centers = centers is None
+    points = positions if site_centers else np.atleast_2d(np.asarray(centers, dtype=float))
+    if points.ndim != 2 or points.shape[1] != 3:
+        raise ValueError("centers must have shape (centers, 3)")
+    if np.any(lengths <= 0) or not all(
+        np.isfinite(x).all() for x in (positions, weights, lengths, points)
+    ):
+        raise ValueError("positions, centers and weights must be finite, with positive box lengths")
+    marks = np.empty((len(points), 8, 16))
+    for i, center in enumerate(points):
+        delta = positions - center
+        delta -= lengths * np.rint(delta / lengths)
+        basis = basis_values(delta)
+        if site_centers:
+            basis[i] = 0.
+        marks[i] = (weights @ basis).reshape(8, 16)
+    return marks
+
+
 def grid_stencil(box, side):
     """Evaluate the original regularized Gaussian and harmonic stencil."""
     spacing = box / side
