@@ -8,7 +8,7 @@
 | 显式 C–H 对 | [OPLS-AA 原子对示例](force_fields/C-H-oplsaa.json)，分开列出分子间非键 LJ 参数和分子内 CT–HC 谐和键 |
 | 均相模板和引擎构建 | [均相操作说明](bulk/README.md) · [simulation.input 模板](bulk/simulation.input.example) |
 | 外场模板、引擎构建、剖面复算 | [外场操作说明](fields/README.md) · [simulation.input 模板](fields/simulation.input.example) |
-| 低波 ξ-SOG | [训练及标签接口](ch4_sog_low_k/README.md) |
+| 低波密度 SOG 与 ξ-SOG | [训练及标签接口](ch4_sog_low_k/README.md) |
 | CH₄ 外场 Picard 求解 | [密度与克赛版共用入口](ch4_picard/README.md) |
 
 CH₄ 采用一个联合原子位点，C₂H₄ 采用两个 CH₂ 联合原子位点。对应的均相和外场 MC 都按原批次的位点对势运行。显式 C–H 文件是单独的全原子参数示例，两类力场采用各自的混合规则。目录内的刚性分子由分子定义固定构型。
@@ -56,6 +56,7 @@ $c_2(k)=[1-S(k)^{-1}]/\rho$ 得到过量二阶参考。零波矢单独用粒子�
 ```bash
 python gcmc/ch4_sog_low_k/train.py runs/ch4_sog_smoke --epochs 1
 python gcmc/ch4_sog_low_k/train.py runs/ch4_sog --labels runs/ch4_bulk/CH4.npz --epochs 150
+python gcmc/ch4_sog_low_k/train.py runs/ch4_density_sog --model density_sog --epochs 150
 ```
 
 原版监督范围是 14 个低波壳、128 个独立方向。实际训练为均相 $c_1$ 与 $c_2$ 的归一化损失。

@@ -99,6 +99,10 @@ def load_model(path, kind, factory):
         if not sep or not module or not name:
             raise ValueError("--factory must be module:function")
         model = getattr(importlib.import_module(module), name)(state)
+    elif kind == "density_sog":
+        from density_sog import build_from_state
+
+        model = build_from_state(state)
     else:
         from xi_sog import XiSOG
 
@@ -137,11 +141,8 @@ def main():
     args = parser.parse_args()
     if args.steps < 1:
         parser.error("--steps must be positive")
-    if args.model == "density_sog" and not args.factory:
-        parser.error("density_sog requires --factory module:function")
-
     torch.set_num_threads(1)
-    if args.model == "xi_sog":
+    if args.model == "xi_sog" or not args.factory:
         sys.path.insert(0, str(LIBRARY))
     model = load_model(args.weights, args.model, args.factory)
     cases, potential, (boxes, mu, bulk) = profiles(args.inputs)

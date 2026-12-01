@@ -8,21 +8,11 @@
 
 ~~~bash
 python gcmc/ch4_picard/picard.py xi_sog /path/to/xi_weights.pt /path/to/field_inputs.npz runs/ch4_xi_picard
-PYTHONPATH=/path/to/your/python/modules python gcmc/ch4_picard/picard.py \
-  density_sog /path/to/density_weights.pt /path/to/field_inputs.npz runs/ch4_density_picard \
-  --factory your_module:build_density
+python gcmc/ch4_picard/picard.py density_sog /path/to/density_weights.pt /path/to/field_inputs.npz runs/ch4_density_picard
 ~~~
 
-**build_density(state)** 从调用方已有代码构造 PyTorch 模型。求解器随后加载权重。历史密度版的适配如下，**fit_adjusted** 来自调用方自己的模型目录。
-
-~~~python
-from fit_adjusted import adjusted_model
-
-def build_density(state):
-    return adjusted_model(float(state["density_center"]), float(state["density_scale"]), "deep")()
-~~~
-
-密度模型的 **energy(q, k)** 接收轴向约化密度向量 **q** 和对应的非负 rFFT 波数 **k**，返回空间平均的无量纲过量自由能。
+密度模型默认加载与 [训练入口](../ch4_sog_low_k/README.md) 一致的 1,427 参数结构。其 **energy(q, k)** 接收轴向约化密度向量 **q** 和对应的非负 rFFT 波数 **k**，返回空间平均的无量纲过量自由能。
+使用自定义模型时传 **--factory your_module:build_density**。该函数接收状态字典并返回模型，求解器随后加载权重。
 克赛版默认复用仓库现有的 [低波克赛接口](../ch4_sog_low_k/README.md)，使用固定核将当前密度转成克赛场。替换已有克赛构造器时也可传 **--factory**。两版按原 CH₄ GCMC 格式读权重，支持带 **model、domain、state** 的训练输出和直接保存的状态字典。默认最多 600 步，可通过 **--steps** 调整。
 
 ## 克赛的求和定义
