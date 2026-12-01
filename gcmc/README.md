@@ -9,6 +9,7 @@
 | 均相模板和引擎构建 | [均相操作说明](bulk/README.md) · [simulation.input 模板](bulk/simulation.input.example) |
 | 外场模板、引擎构建、剖面复算 | [外场操作说明](fields/README.md) · [simulation.input 模板](fields/simulation.input.example) |
 | 低波 ξ-SOG | [训练及标签接口](ch4_sog_low_k/README.md) |
+| CH₄ 外场 Picard 求解 | [密度与克赛版共用入口](ch4_picard/README.md) |
 
 CH₄ 采用一个联合原子位点，C₂H₄ 采用两个 CH₂ 联合原子位点。对应的均相和外场 MC 都按原批次的位点对势运行。显式 C–H 文件是单独的全原子参数示例，两类力场采用各自的混合规则。目录内的刚性分子由分子定义固定构型。
 
