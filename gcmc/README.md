@@ -5,6 +5,7 @@
 | 内容 | 入口 |
 |---|---|
 | 分子定义、质量、电荷与分子间位点对参数 | [CH₄](force_fields/CH4/molecule.def) · [C₂H₄](force_fields/C2H4/molecule.def) · [LJ 混合规则](force_fields/force_field_mixing_rules.def) |
+| CO₂、H₂O 分子 GCMC 力场 | [RASPA2 参数与使用说明](force_fields/README.md) |
 | 显式 C–H 对 | [OPLS-AA 原子对示例](force_fields/C-H-oplsaa.json)，分开列出分子间非键 LJ 参数和分子内 CT–HC 谐和键 |
 | 均相模板和引擎构建 | [均相操作说明](bulk/README.md) · [simulation.input 模板](bulk/simulation.input.example) |
 | 外场模板、引擎构建、剖面复算 | [外场操作说明](fields/README.md) · [simulation.input 模板](fields/simulation.input.example) |
